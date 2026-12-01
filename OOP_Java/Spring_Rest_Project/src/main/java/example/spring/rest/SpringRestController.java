@@ -1,0 +1,27 @@
+package example.spring.rest;
+
+import java.util.Arrays;
+import java.util.List;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class SpringRestController {
+	@GetMapping("/hello")
+	 public String helloWorld() {
+		 return "Spring REST says Hello World...";
+	 }
+	@GetMapping("/founder")
+	public Founder getFounder() {
+		return new Founder ("James", "Gosling", 83);
+	}
+	@GetMapping("/founders")
+	public List<Founder> getFounders() {
+		 Founder f1 = new Founder ("pratik", "wagh", 23);
+		 Founder f2 =  new Founder ("sandeep", "unnikrishanan", 23);
+		return Arrays.asList(f1,f2);
+	}
+
+}
